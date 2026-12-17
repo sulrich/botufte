@@ -13,6 +13,15 @@
   <link rel="alternate" type="application/feed+json" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
 {{- end }}
 
+{{- /* rel="me" for each external profile in [[params.social]], on every page.
+      the home profile icons carry rel="me" too, but mastodon verification and
+      indieauth fetch whichever url you list, so put it in every page's head. */ -}}
+{{- range partial "social-links.html" . }}
+  {{- if .external }}
+  <link rel="me" href="{{ .href }}">
+  {{- end }}
+{{- end }}
+
 {{- /* preload the two above-the-fold body-font weights so they download in
       parallel with the css instead of being discovered after it parses.
       regular = body copy; bold = every heading incl. the home <h1> profile

@@ -1,0 +1,43 @@
+{{- /* resolve [[params.social]] into a list of links, in config order. returns
+      a slice of dicts: { service, href, icon, external }. shared by social.html
+      (home profile icons) and head/link.html (rel="me" links on every page), so
+      the service table below is the only place urls are defined.
+
+      "url" is a printf pattern (%s = the value), "icon" is the font awesome
+      class. discogs has no font awesome brand icon, so it borrows
+      fa-record-vinyl. rss takes no value (it uses the site's rss output).
+      unknown services warn and are skipped. */ -}}
+{{- $defs := dict
+  "github"    (dict "icon" "fa-brands fa-github"      "url" "https://github.com/%s")
+  "mastodon"  (dict "icon" "fa-brands fa-mastodon"    "url" "%s")
+  "linkedin"  (dict "icon" "fa-brands fa-linkedin"    "url" "https://www.linkedin.com/in/%s")
+  "email"     (dict "icon" "fa-solid fa-envelope"     "url" "mailto:%s")
+  "strava"    (dict "icon" "fa-brands fa-strava"      "url" "https://www.strava.com/athletes/%s")
+  "bluesky"   (dict "icon" "fa-brands fa-bluesky"     "url" "https://bsky.app/profile/%s")
+  "discogs"   (dict "icon" "fa-solid fa-record-vinyl" "url" "https://www.discogs.com/user/%s")
+  "threads"   (dict "icon" "fa-brands fa-threads"     "url" "https://www.threads.net/@%s")
+  "instagram" (dict "icon" "fa-brands fa-instagram"   "url" "https://www.instagram.com/%s")
+  "youtube"   (dict "icon" "fa-brands fa-youtube"     "url" "https://www.youtube.com/@%s")
+  "lastfm"    (dict "icon" "fa-brands fa-lastfm"      "url" "https://www.last.fm/user/%s")
+  "signal"    (dict "icon" "fa-brands fa-signal-messenger" "url" "https://signal.me/#u/%s")
+  "flickr"    (dict "icon" "fa-brands fa-flickr"      "url" "https://www.flickr.com/photos/%s")
+-}}
+{{- $aliases := dict "bsky" "bluesky" "threads.net" "threads" "last.fm" "lastfm" -}}
+{{- $links := slice -}}
+{{- range site.Params.social -}}
+  {{- $svc := .service | lower -}}
+  {{- $value := .value -}}
+  {{- $svc = index $aliases $svc | default $svc -}}
+  {{- if eq $svc "rss" -}}
+    {{- with site.Home.OutputFormats.Get "RSS" -}}
+      {{- $links = $links | append (dict "service" "rss" "href" .RelPermalink "icon" "fa-solid fa-rss" "external" false) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- with index $defs $svc -}}
+      {{- $links = $links | append (dict "service" $svc "href" (printf .url $value) "icon" .icon "external" (ne $svc "email")) -}}
+    {{- else -}}
+      {{- warnf "social-links.html: unknown service %q (skipped)" $svc -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $links -}}

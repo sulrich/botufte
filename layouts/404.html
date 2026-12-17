@@ -1,0 +1,39 @@
+{{- /* 404: rendered by hugo to /404.html, which cloudflare pages serves (with a
+      404 status) for any path that doesn't exist. without it pages treats the
+      site as an spa and answers every unknown url with the home page and a 200.
+
+      kept light on purpose: no images, a monospace robot whose eyes blink via
+      css (off under prefers-reduced-motion), and a few lines of inline js to
+      show the path that missed and wire the search link. */ -}}
+{{- define "title" }}404 - {{ site.Title }}{{ end -}}
+{{- define "content" -}}
+  <article class="not-found">
+    <pre class="nf-bot" aria-hidden="true">
+   .-----.
+   | <span class="nf-eye">o</span> <span class="nf-eye">o</span> |  ?
+   |  ~  |
+   '--+--'
+   /|   |\
+    d   b</pre>
+    <h1 class="single-title">404</h1>
+    <p class="nf-quip">link rot comes for us all.</p>
+    <p class="nf-path" id="nf-path" hidden></p>
+    <ul class="nf-ways">
+      <li><a href="{{ site.Home.RelPermalink }}">home</a></li>
+      {{- with site.GetPage "/posts" }}<li><a href="{{ .RelPermalink }}">posts</a></li>{{ end }}
+      {{- if site.Params.search.enable }}<li><a href="#" id="nf-search">search</a></li>{{ end }}
+    </ul>
+  </article>
+  <script>
+    (function () {
+      var p = document.getElementById("nf-path");
+      if (location.pathname !== "/404.html") { p.textContent = location.pathname; p.hidden = false; }
+      var s = document.getElementById("nf-search");
+      if (s) s.addEventListener("click", function (e) {
+        e.preventDefault();
+        var b = document.getElementById("search-open");
+        if (b) b.click();
+      });
+    })();
+  </script>
+{{- end -}}

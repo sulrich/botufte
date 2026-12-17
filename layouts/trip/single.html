@@ -58,7 +58,7 @@
 
     <article class="single trip">
       <h1 class="single-title">{{ .Title }}</h1>
-      {{- with .Params.summary }}<p class="single-subtitle">{{ . }}</p>{{ end }}
+      {{- with .RawSummary }}<p class="single-subtitle">{{ . }}</p>{{ end }}
       <p class="trip-meta">
         {{- with $first }}{{ lower ($first.Format "2 Jan") }} - {{ lower ($last.Format "2 Jan 2006") }} &middot; {{ len $days }} days{{ end -}}
         {{- with $visible }} &middot; {{ len . }} photos{{ end -}}
