@@ -1,0 +1,61 @@
+@use "variables" as *;
+// 404 page (layouts/404.html): a small monospace robot, a quip, and the way out.
+// a centered narrow column like home/list, not the tufte .single layout (which
+// pins the text column left to leave room for the note gutter).
+
+.not-found {
+  max-width: $narrow-w;
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 2rem;
+
+  .single-title {
+    font-size: 3rem;
+    margin: 0.5rem 0;
+    letter-spacing: 0.1em;
+  }
+
+  .nf-bot {
+    display: inline-block;
+    text-align: left;
+    background: none;
+    border: 0;
+    margin: 0 auto;
+    padding: 0;
+    color: var(--fg-secondary);
+    line-height: 1.2;
+  }
+
+  .nf-eye {
+    display: inline-block;
+    color: var(--link);
+    animation: nf-blink 4s infinite;
+  }
+
+  .nf-quip { font-style: italic; }
+
+  .nf-path {
+    color: var(--fg-secondary);
+    font-size: 0.85em;
+    word-break: break-all;
+
+    &::before { content: "no such page: "; }
+  }
+
+  .nf-ways {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+}
+
+@keyframes nf-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found .nf-eye { animation: none; }
+}

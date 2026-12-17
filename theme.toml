@@ -6,7 +6,7 @@ homepage = "https://botwerks.net/"
 demosite = "https://botwerks.net/"
 tags = ["blog", "minimal", "tufte", "sidenotes", "dark mode", "search"]
 features = ["sidenotes", "toc", "search", "dark-mode", "rss", "json-feed"]
-min_version = "0.146.0"
+min_version = "0.169.0"
 
 [author]
   name = "steve ulrich"

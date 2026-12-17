@@ -13,7 +13,10 @@ and classical [tufte](https://edwardtufte.github.io/tufte-css/) margin notes.
 - self-hosted **iA Writer Duo** font; inline-svg icons for ui chrome
 - social icons via **font awesome** (loaded from cdnjs with SRI — the theme's one
   external request; pin/bump the version in `layouts/_partials/head/link.html`)
-- **no node build**. requires **hugo extended** (for fingerprinting).
+- a small, js-light **404 page** (`layouts/404.html`); hosts like cloudflare
+  pages serve it with a real 404 status for unknown paths
+- **no node build**. requires **hugo extended** ≥ 0.169.0 (for fingerprinting
+  and `.RawSummary`).
 
 ## css is precompiled — no sass at site-build time
 
@@ -122,6 +125,11 @@ supported services and the url each `value` builds:
 
 icons are font awesome brands, except `email`/`rss` (solid) and `discogs`, which
 has no font awesome brand icon and borrows `fa-record-vinyl`. to add a service,
-add a row to `$defs` in `layouts/_partials/social.html`: `url` is a printf
-pattern (`%s` = the value) and `icon` is the font awesome class. an unknown
-`service` logs a warning and is skipped.
+add a row to `$defs` in `layouts/_partials/social-links.html`: `url` is a
+printf pattern (`%s` = the value) and `icon` is the font awesome class. an
+unknown `service` logs a warning and is skipped.
+
+every external entry (everything but `email` and `rss`) is also emitted as a
+`<link rel="me">` in the `<head>` of every page, and the home profile icons carry
+`rel="me"` too. that's what mastodon profile verification and indieauth look
+for, whichever page of the site you point them at.
