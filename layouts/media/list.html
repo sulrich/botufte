@@ -1,0 +1,30 @@
+{{- /* /media/ and its year pages (/media/2026/): renders _index.md, which places
+      the media-list shortcode around its own text. no child listing. set
+      `toc: true` on a year page to get the contents rail. */ -}}
+{{- define "content" -}}
+  {{- $tocOn := false -}}
+  {{- with .Params.toc -}}
+    {{- if reflect.IsMap . }}{{ $tocOn = index . "enable" }}{{ else }}{{ $tocOn = . }}{{ end -}}
+  {{- end -}}
+  {{- if and $tocOn (strings.Contains .TableOfContents "<a ") -}}
+  <div class="single-layout">
+    <aside class="toc-rail" aria-label="table of contents">
+      <div class="toc-title">contents</div>
+      {{ .TableOfContents }}
+    </aside>
+    <article class="single">
+      <h1 class="single-title">{{ .Title }}</h1>
+      <details class="toc-inline">
+        <summary>contents</summary>
+        {{ .TableOfContents }}
+      </details>
+      <div class="content" id="content">{{ .Content }}</div>
+    </article>
+  </div>
+  {{- else -}}
+  <div class="content-page">
+    <h1 class="list-title">{{ .Title }}</h1>
+    <div class="content" id="content">{{ .Content }}</div>
+  </div>
+  {{- end -}}
+{{- end -}}

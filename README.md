@@ -67,6 +67,10 @@ submodules automatically.
 - **trip reports:** `type: trip` pages with a route map, per-day sections, photo
   strips + lightbox and strava cards. start one with `hugo new content
   travel/<trip> --kind trip`. see [docs/trip-reports.md](docs/trip-reports.md).
+- **media pages:** a year page at `content/media/<year>/_index.md` lists that year's
+  movies and tv with `{{</* media-list kind="movie" */>}}` / `kind="series"`, around
+  whatever else you write there. it picks up pages with a `media:` front matter block
+  (`kind`, and optionally `rating` or `status`) and uses `description` as the snippet.
 - **mermaid:** fenced ` ```mermaid ` code blocks; the runtime loads lazily and only
   on pages that contain a diagram.
 - **font:** swap the woff2 in `static/fonts/` and update the `@font-face` blocks +
