@@ -58,6 +58,16 @@
   .archive-date { color: var(--fg-secondary); flex: 0 0 4rem; font-size: 0.85rem; }
 }
 
+// media-list shortcode: title + rating, snippet underneath
+.media-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  li { margin: 0 0 0.9rem; }
+  .media-rating { color: var(--fg-secondary); font-size: 0.85rem; margin-left: 0.4rem; white-space: nowrap; }
+  .media-snippet { color: var(--fg-secondary); font-size: 0.9rem; margin: 0.1rem 0 0; }
+}
+
 // pagination -------------------------------------------------------------
 .pagination {
   display: flex;

@@ -1,0 +1,39 @@
+{{- /* media-list: a year's movies or tv as plain rows (title, rating, snippet),
+      newest first, for a year page like content/media/2026/_index.md:
+
+        {{< media-list kind="movie" >}}
+        {{< media-list kind="series" year="2025" >}}
+
+      picks up any page whose front matter has a media block:
+
+        description: "the snippet"
+        media:
+          kind: movie        # or series
+          rating: 8          # optional, out of 10
+          status: "..."      # optional, shown when there's no rating
+
+      the year is matched against the page's date and defaults to the name of the
+      directory the calling page is in. drafts follow the build's own setting. */ -}}
+{{- $kind := .Get "kind" -}}
+{{- if not (in (slice "movie" "series") $kind) -}}
+  {{- errorf "media-list in %s: kind must be \"movie\" or \"series\", got %q" .Page.File.Path $kind -}}
+{{- end -}}
+{{- $year := .Get "year" | default (path.Base .Page.File.Dir) | string -}}
+{{- $entries := slice -}}
+{{- range (where site.RegularPages "Params.media.kind" $kind).ByDate.Reverse -}}
+  {{- if eq (.Date.Format "2006") $year }}{{ $entries = $entries | append . }}{{ end -}}
+{{- end -}}
+{{- with $entries -}}
+<ul class="media-list">
+  {{- range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with .Params.media.rating }} <span class="media-rating">{{ . }}/10</span>
+    {{- else }}{{ with .Params.media.status }} <span class="media-rating">{{ . }}</span>{{ end }}{{ end }}
+    {{- with .Description }}
+    <p class="media-snippet">{{ . }}</p>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end -}}
